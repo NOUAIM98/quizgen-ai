@@ -7,9 +7,6 @@ import askRouter from "../routes/ask.js";
 import quizRouter from "../routes/quiz.js";
 import uploadRouter from "../routes/upload.js";
 
-// 🧩 Import Elasticsearch setup
-import { ensureIndex } from "./utils/elastic.js";
-
 // 🧩 Load environment variables
 dotenv.config();
 
@@ -56,13 +53,6 @@ app.options("*", cors(corsOptions));
 ------------------------------------------------------- */
 app.use(pinoHttp({ logger }));
 app.use(express.json({ limit: "1mb" }));
-
-/* -------------------------------------------------------
-   Startup checks
-------------------------------------------------------- */
-ensureIndex()
-  .then(() => logger.info("✅ Elasticsearch index verified"))
-  .catch((err) => logger.error("❌ Failed to ensure index:", err));
 
 /* -------------------------------------------------------
    Health
